@@ -1,33 +1,22 @@
 version: 2
 repo: TheHaccon/m2solution_crm
-feature_slug: invoice-company-info
-input_doc: docs/input/2026-12-26-invoice-company-info.md
-delivery_mode: batch
-phase: pr_open
+feature_slug: dev-reseed
+input_doc: docs/input/2026-10-17-dev-reseed.md
+delivery_mode: single
+phase: implementing
 gates:
   gate_1:
-    approved_at: "2026-12-27T00:52:00-05:00"
-    user_quote: "oui"
+    approved_at: "2026-10-17T13:10:00-04:00"
+    user_quote: "Implement the plan as specified"
   gate_2:
-    approved_at: "2026-12-27T00:58:00-05:00"
-    user_quote: "oui svp"
+    approved_at: "2026-10-17T13:10:00-04:00"
+    user_quote: "Implement the plan as specified"
 issues:
-  - number: 28
-    url: https://github.com/TheHaccon/m2solution_crm/issues/28
-    title: "[backend] Company settings API and per-invoice company snapshot"
-  - number: 29
-    url: https://github.com/TheHaccon/m2solution_crm/issues/29
-    title: "[docs] Company info on invoices feature"
-  - number: 30
-    url: https://github.com/TheHaccon/m2solution_crm/issues/30
-    title: "[frontend] Company settings page and invoice company block"
-branch: feature/invoice-company-info
-pr:
-  number: 31
-  url: https://github.com/TheHaccon/m2solution_crm/pull/31
-  state: open
-delivery_report: docs/delivery/feature-invoice-company-info.md
+  - number: 26
+    url: https://github.com/TheHaccon/m2solution_crm/issues/26
+    title: "[dev] Reseed crm_dev with demo data and seed-data discipline"
+branch: feature/dev-reseed
 labels:
   managed: agent-managed
-updated_at: "2026-12-27T01:10:00-05:00"
+updated_at: "2026-10-17T13:12:00-04:00"
 updated_by: orchestrator
