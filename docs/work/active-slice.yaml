@@ -3,7 +3,7 @@ repo: TheHaccon/m2solution_crm
 feature_slug: invoice-company-info
 input_doc: docs/input/2026-12-26-invoice-company-info.md
 delivery_mode: batch
-phase: implementing
+phase: pr_open
 gates:
   gate_1:
     approved_at: "2026-12-27T00:52:00-05:00"
