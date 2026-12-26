@@ -13,6 +13,7 @@ Internal CRM for billing and client meeting notes. Staff sign in. Clients do **n
 | Staff auth | [features/auth.md](features/auth.md) |
 | Clients | [features/clients.md](features/clients.md) |
 | Invoices | [features/invoices.md](features/invoices.md) |
+| Company on invoices | [features/company-settings.md](features/company-settings.md) |
 | Public invoice links and view counts | [features/public-invoice-links.md](features/public-invoice-links.md) |
 | Meeting notes | [features/meetings.md](features/meetings.md) |
 | Staff dashboard | [features/dashboard.md](features/dashboard.md) |

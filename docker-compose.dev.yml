@@ -12,6 +12,9 @@ services:
       SEED_PASSWORD: ${SEED_PASSWORD:-changeme}
       COMPANY_NAME: ${COMPANY_NAME:-M2 Solution}
       COMPANY_EMAIL: ${COMPANY_EMAIL:-billing@m2solution.com}
+      COMPANY_ADDRESS: ${COMPANY_ADDRESS:-}
+      COMPANY_PHONE: ${COMPANY_PHONE:-}
+      COMPANY_WEBSITE: ${COMPANY_WEBSITE:-}
     volumes:
       - ./backend/app:/app/app
       - crm-data:/data

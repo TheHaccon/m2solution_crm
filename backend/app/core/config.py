@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     company_email: str = "billing@m2solution.com"
     company_address: str = ""
     company_phone: str = ""
+    company_website: str = ""
 
     @property
     def cors_origin_list(self) -> list[str]:

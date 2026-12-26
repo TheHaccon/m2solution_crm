@@ -13,6 +13,7 @@ services:
       COMPANY_EMAIL: ${COMPANY_EMAIL:-billing@m2solution.com}
       COMPANY_ADDRESS: ${COMPANY_ADDRESS:-}
       COMPANY_PHONE: ${COMPANY_PHONE:-}
+      COMPANY_WEBSITE: ${COMPANY_WEBSITE:-}
     volumes:
       - crm-data:/data
     healthcheck:

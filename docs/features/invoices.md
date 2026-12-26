@@ -15,6 +15,7 @@ Staff create QuickBooks-lite invoices (line items, totals, status). Payment is *
 - **Void** allowed unless already paid. Public link then 404s.
 - **Rotate link** issues a new token; the old URL dies. Only for `sent` / `paid`.
 - Drafts can be edited or deleted. Sent invoices are not edited in v1 (status actions only).
+- **Company block** — optional issuer info on each draft (`show_company_on_invoice` + name, address, phone, email, website). Defaults come from [company-settings.md](company-settings.md). Snapshotted on **send**.
 - Staff viewing an invoice in the CRM does **not** increment view count.
 
 ## API
@@ -31,6 +32,8 @@ Staff create QuickBooks-lite invoices (line items, totals, status). Payment is *
 | POST | `/api/invoices/{id}/void` | staff | |
 | POST | `/api/invoices/{id}/rotate-link` | staff | |
 | GET | `/api/invoices/{id}/views` | staff | View history |
+
+Company defaults: `GET` / `PATCH` `/api/company-settings` (see [company-settings.md](company-settings.md)).
 
 ## UI
 

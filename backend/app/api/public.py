@@ -6,11 +6,11 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from app.core.config import settings
 from app.core.database import get_db
 from app.models.invoice import Invoice, InvoiceStatus, InvoiceView
 from app.models.user import utcnow
 from app.schemas.invoice import PublicInvoiceOut
+from app.services.company_settings import company_block_for_sent_invoice
 
 VIEWER_COOKIE = "invoice_viewer"
 DEDUP_SECONDS = 30
@@ -77,6 +77,7 @@ def get_public_invoice(
         db.commit()
         db.refresh(invoice)
 
+    company = company_block_for_sent_invoice(invoice, db)
     return PublicInvoiceOut(
         number=invoice.number,
         status=invoice.status,
@@ -89,8 +90,10 @@ def get_public_invoice(
         client_email=invoice.client.email,
         client_address=invoice.client.address,
         line_items=invoice.line_items,
-        company_name=settings.company_name,
-        company_email=settings.company_email,
-        company_address=settings.company_address,
-        company_phone=settings.company_phone,
+        show_company_on_invoice=company.show,
+        company_name=company.name,
+        company_email=company.email,
+        company_address=company.address,
+        company_phone=company.phone,
+        company_website=company.website,
     )

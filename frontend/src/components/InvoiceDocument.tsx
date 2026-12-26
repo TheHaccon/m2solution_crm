@@ -3,10 +3,12 @@ import { StatusBadge } from './StatusBadge'
 import type { LineItem } from '../types'
 
 type Props = {
+  showCompanyOnInvoice?: boolean
   companyName: string
   companyEmail?: string
   companyAddress?: string
   companyPhone?: string
+  companyWebsite?: string
   clientName: string
   clientEmail?: string | null
   clientAddress?: string | null
@@ -22,16 +24,23 @@ type Props = {
 }
 
 export function InvoiceDocument(props: Props) {
+  const showCompany = props.showCompanyOnInvoice !== false
+
   return (
     <article className="invoice-sheet mx-auto w-full max-w-3xl bg-paper p-8 shadow-[0_20px_60px_-24px_rgba(10,22,40,0.45)] sm:p-12">
       <header className="flex flex-wrap items-start justify-between gap-6 border-b border-ink/10 pb-8">
         <div>
-          <p className="font-serif text-3xl text-ink">{props.companyName}</p>
-          <div className="mt-2 space-y-0.5 text-sm text-ink/70">
-            {props.companyAddress ? <p className="whitespace-pre-line">{props.companyAddress}</p> : null}
-            {props.companyEmail ? <p>{props.companyEmail}</p> : null}
-            {props.companyPhone ? <p>{props.companyPhone}</p> : null}
-          </div>
+          {showCompany ? (
+            <>
+              <p className="font-serif text-3xl font-semibold text-ink">{props.companyName}</p>
+              <div className="mt-2 space-y-0.5 text-sm text-ink/70">
+                {props.companyAddress ? <p className="whitespace-pre-line">{props.companyAddress}</p> : null}
+                {props.companyPhone ? <p>{props.companyPhone}</p> : null}
+                {props.companyEmail ? <p>{props.companyEmail}</p> : null}
+                {props.companyWebsite ? <p>{props.companyWebsite}</p> : null}
+              </div>
+            </>
+          ) : null}
         </div>
         <div className="text-right">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Invoice</p>

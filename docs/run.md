@@ -41,6 +41,24 @@ npm run dev
 
 UI: [http://localhost:5173](http://localhost:5173) (proxies `/api` to the API).
 
+After pulling schema changes, upgrade the DB from `backend/`:
+
+```bash
+.\.venv\Scripts\alembic upgrade head
+```
+
+Optional issuer seed env vars: `COMPANY_NAME`, `COMPANY_EMAIL`, `COMPANY_ADDRESS`, `COMPANY_PHONE`, `COMPANY_WEBSITE` (defaults are copied into **Settings → Company** on first API read).
+
 ## Health
 
 `GET /api/health` → `{"status":"ok"}`. Used by Compose healthchecks.
+
+## Reset staff password
+
+There is no “forgot password” on the login page. From the machine running the API:
+
+```bash
+docker compose exec -it api python scripts/reset_password.py admin@m2solution.com
+```
+
+Or locally from `backend/`: `python scripts/reset_password.py admin@m2solution.com`. See [features/auth.md](features/auth.md).

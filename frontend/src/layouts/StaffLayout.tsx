@@ -7,6 +7,7 @@ const links = [
   { to: '/clients', label: 'Clients' },
   { to: '/invoices', label: 'Invoices' },
   { to: '/meetings', label: 'Meetings' },
+  { to: '/settings/company', label: 'Company' },
 ]
 
 export function StaffLayout() {

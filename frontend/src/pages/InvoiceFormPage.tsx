@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 
 import { api } from '../api'
 import { money, todayISO } from '../lib/format'
-import type { Client, Invoice, LineItemInput } from '../types'
+import type { Client, CompanySettings, Invoice, LineItemInput } from '../types'
 
 const emptyItem = (): LineItemInput => ({ description: '', quantity: 1, unit_price: 0 })
 
@@ -20,10 +20,29 @@ export function InvoiceFormPage() {
   const [items, setItems] = useState<LineItemInput[]>([emptyItem()])
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  const [showCompany, setShowCompany] = useState(true)
+  const [companyName, setCompanyName] = useState('')
+  const [companyAddress, setCompanyAddress] = useState('')
+  const [companyPhone, setCompanyPhone] = useState('')
+  const [companyEmail, setCompanyEmail] = useState('')
+  const [companyWebsite, setCompanyWebsite] = useState('')
+
+  function applyCompanyDefaults(settings: CompanySettings) {
+    setCompanyName(settings.name)
+    setCompanyAddress(settings.address)
+    setCompanyPhone(settings.phone)
+    setCompanyEmail(settings.email)
+    setCompanyWebsite(settings.website)
+  }
 
   useEffect(() => {
     api<Client[]>('/api/clients').then(setClients).catch((err: Error) => setError(err.message))
-  }, [])
+    if (!id) {
+      api<CompanySettings>('/api/company-settings')
+        .then(applyCompanyDefaults)
+        .catch((err: Error) => setError(err.message))
+    }
+  }, [id])
 
   useEffect(() => {
     if (!id) return
@@ -33,6 +52,12 @@ export function InvoiceFormPage() {
         setIssueDate(inv.issue_date)
         setDueDate(inv.due_date ?? '')
         setNotes(inv.notes ?? '')
+        setShowCompany(inv.show_company_on_invoice)
+        setCompanyName(inv.company_name)
+        setCompanyAddress(inv.company_address)
+        setCompanyPhone(inv.company_phone)
+        setCompanyEmail(inv.company_email)
+        setCompanyWebsite(inv.company_website)
         setItems(
           inv.line_items.map((li) => ({
             description: li.description,
@@ -68,6 +93,12 @@ export function InvoiceFormPage() {
       due_date: dueDate || null,
       notes: notes || null,
       line_items,
+      show_company_on_invoice: showCompany,
+      company_name: showCompany ? companyName || null : null,
+      company_address: showCompany ? companyAddress || null : null,
+      company_phone: showCompany ? companyPhone || null : null,
+      company_email: showCompany ? companyEmail || null : null,
+      company_website: showCompany ? companyWebsite || null : null,
     }
     try {
       if (editing) {
@@ -121,6 +152,52 @@ export function InvoiceFormPage() {
             <input className="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
           </label>
         </div>
+
+        <fieldset className="space-y-3 rounded-xl border border-ink/10 p-4">
+          <label className="flex items-center gap-2 text-sm font-medium">
+            <input type="checkbox" checked={showCompany} onChange={(e) => setShowCompany(e.target.checked)} />
+            Show company on this invoice
+          </label>
+          {showCompany ? (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="block text-sm sm:col-span-2">
+                Company name
+                <input
+                  className="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2"
+                  value={companyName}
+                  onChange={(e) => setCompanyName(e.target.value)}
+                  required={showCompany}
+                />
+              </label>
+              <label className="block text-sm sm:col-span-2">
+                Address
+                <textarea
+                  className="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2"
+                  rows={2}
+                  value={companyAddress}
+                  onChange={(e) => setCompanyAddress(e.target.value)}
+                />
+              </label>
+              <label className="block text-sm">
+                Phone
+                <input className="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2" value={companyPhone} onChange={(e) => setCompanyPhone(e.target.value)} />
+              </label>
+              <label className="block text-sm">
+                Email
+                <input className="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2" type="email" value={companyEmail} onChange={(e) => setCompanyEmail(e.target.value)} />
+              </label>
+              <label className="block text-sm sm:col-span-2">
+                Website
+                <input className="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2" value={companyWebsite} onChange={(e) => setCompanyWebsite(e.target.value)} />
+              </label>
+            </div>
+          ) : null}
+          <p className="text-xs text-ink/45">
+            <Link to="/settings/company" className="hover:underline">
+              Edit global defaults
+            </Link>
+          </p>
+        </fieldset>
 
         <div>
           <p className="text-sm font-medium">Line items</p>

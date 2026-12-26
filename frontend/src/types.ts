@@ -39,9 +39,23 @@ export type InvoiceList = {
   created_at: string
 }
 
+export type CompanySettings = {
+  name: string
+  address: string
+  phone: string
+  email: string
+  website: string
+}
+
 export type Invoice = InvoiceList & {
   client_email: string | null
   client_address: string | null
+  show_company_on_invoice: boolean
+  company_name: string
+  company_address: string
+  company_phone: string
+  company_email: string
+  company_website: string
   notes: string | null
   subtotal: string | number
   sent_at: string | null
@@ -68,10 +82,12 @@ export type PublicInvoice = {
   client_email: string | null
   client_address: string | null
   line_items: LineItem[]
+  show_company_on_invoice: boolean
   company_name: string
   company_email: string
   company_address: string
   company_phone: string
+  company_website: string
 }
 
 export type Meeting = {

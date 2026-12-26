@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 
 from app.api.auth import router as auth_router
+from app.api.company_settings import router as company_settings_router
 from app.api.clients import router as clients_router
 from app.api.dashboard import router as dashboard_router
 from app.api.invoices import router as invoices_router
@@ -13,7 +14,7 @@ from app.api.public import router as public_router
 from app.core.config import settings
 from app.core.database import Base, SessionLocal, engine
 from app.core.security import hash_password
-from app.models import Client, Invoice, InvoiceLineItem, InvoiceView, Meeting, User  # noqa: F401
+from app.models import Client, CompanySettings, Invoice, InvoiceLineItem, InvoiceView, Meeting, User  # noqa: F401
 
 
 def seed_staff() -> None:
@@ -49,6 +50,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(auth_router)
+app.include_router(company_settings_router)
 app.include_router(clients_router)
 app.include_router(invoices_router)
 app.include_router(meetings_router)

@@ -29,8 +29,10 @@ Frontend calls `/api/...`. In local Vite this is proxied to `http://127.0.0.1:80
 - `invoice_line_items` — description, qty, rate, amount
 - `invoice_views` — each counted public open (cookie/viewer id, time, user-agent)
 - `meetings` — title, datetime, attendees, markdown body, linked to a client
+- `company_settings` — singleton issuer defaults for invoices (name, address, phone, email, website)
+- `invoices` also store `show_company_on_invoice` and optional per-invoice issuer fields (snapshotted on send)
 
-Tables are created on API startup (`Base.metadata.create_all`). Alembic migration `001_initial` matches this schema.
+Tables are created on API startup (`Base.metadata.create_all`). Use Alembic (`001_initial`, `002_company`) when upgrading existing databases.
 
 ## Auth and access
 
@@ -47,6 +49,6 @@ Tables are created on API startup (`Base.metadata.create_all`). Alembic migratio
 | `PUBLIC_APP_URL` | Origin used when building share links (`…/i/{token}`) |
 | `CORS_ORIGINS` | Comma-separated browser origins |
 | `SEED_EMAIL` / `SEED_PASSWORD` | First staff user created if missing |
-| `COMPANY_*` | Name, email, address, phone on the public invoice |
+| `COMPANY_*` | Seed for `company_settings` and fallback for legacy invoices (`COMPANY_WEBSITE` included) |
 
 Defaults live in `backend/app/core/config.py` and `backend/.env.example`.
