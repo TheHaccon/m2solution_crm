@@ -4,6 +4,22 @@ export type User = {
   full_name: string
 }
 
+export type TeamSummary = {
+  id: number
+  name: string
+  created_at: string
+}
+
+export type TeamMember = {
+  user_id: number
+  email: string
+  full_name: string
+}
+
+export type TeamDetail = TeamSummary & {
+  members: TeamMember[]
+}
+
 export type Client = {
   id: number
   name: string
@@ -102,6 +118,20 @@ export type Meeting = {
   updated_at: string
 }
 
+export type FileNode = {
+  id: number
+  kind: 'folder' | 'file'
+  name: string
+  parent_id: number | null
+  space: 'team' | 'personal'
+  mime_type: string | null
+  size_bytes: number | null
+  storage_backend: string
+  created_by_id: number
+  created_at: string
+  updated_at: string
+}
+
 export type Dashboard = {
   unpaid_count: number
   unpaid_total: string | number
@@ -135,4 +165,34 @@ export type LineItemInput = {
   description: string
   quantity: number
   unit_price: number
+}
+
+export type TimeSession = {
+  id: number
+  project_id: number
+  status: 'running' | 'paused'
+  accumulated_seconds: number
+  segment_started_at: string | null
+  server_now: string
+}
+
+export type Project = {
+  id: number
+  name: string
+  created_at: string
+  updated_at: string
+  my_finished_seconds: number
+  server_now: string
+  server_today: string
+  my_session: TimeSession | null
+}
+
+export type TimeEntry = {
+  id: number
+  project_id: number
+  source: 'manual' | 'timer'
+  work_date: string
+  duration_seconds: number
+  note: string | null
+  ended_at: string
 }

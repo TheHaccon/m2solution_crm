@@ -23,11 +23,11 @@ issues:
     title: "[frontend] Company settings page and invoice company block"
 branch: feature/invoice-company-info
 pr:
-  number: null
-  url: ""
-  state: ""
+  number: 31
+  url: https://github.com/TheHaccon/m2solution_crm/pull/31
+  state: open
 delivery_report: docs/delivery/feature-invoice-company-info.md
 labels:
   managed: agent-managed
-updated_at: "2026-12-27T00:55:00-05:00"
+updated_at: "2026-12-27T01:10:00-05:00"
 updated_by: orchestrator

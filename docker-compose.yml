@@ -1,12 +1,14 @@
+name: crm
+
 services:
   api:
     build:
       context: ./backend
     environment:
-      DATABASE_URL: sqlite:////data/crm.db
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-crm}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-crm}
       SECRET_KEY: ${SECRET_KEY:-dev-secret-change-me}
-      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:8080}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-https://crm.m2solution.ca}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://crm.m2solution.ca}
       SEED_EMAIL: ${SEED_EMAIL:-admin@m2solution.com}
       SEED_PASSWORD: ${SEED_PASSWORD:-changeme}
       COMPANY_NAME: ${COMPANY_NAME:-M2 Solution}
@@ -14,25 +16,35 @@ services:
       COMPANY_ADDRESS: ${COMPANY_ADDRESS:-}
       COMPANY_PHONE: ${COMPANY_PHONE:-}
       COMPANY_WEBSITE: ${COMPANY_WEBSITE:-}
+      FILES_ROOT: /data/files
+      FILES_MAX_BYTES: ${FILES_MAX_BYTES:-25000000}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-}
     volumes:
-      - crm-data:/data
+      - ${FILES_ROOT:-/mnt/data_main/m2solution_crm/files}:/data/files
+    networks:
+      - default
+      - shared-db
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
       interval: 5s
       timeout: 3s
       retries: 12
-      start_period: 10s
+      start_period: 20s
     restart: unless-stopped
 
   web:
     build:
       context: ./frontend
     ports:
-      - "8080:80"
+      - "${PROD_WEB_PUBLISH:-10.50.0.2:8081}:80"
     depends_on:
       api:
         condition: service_healthy
     restart: unless-stopped
 
-volumes:
-  crm-data:
+networks:
+  shared-db:
+    name: shared-db
+    external: true

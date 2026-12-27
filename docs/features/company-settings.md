@@ -33,7 +33,7 @@ Invoice create/PATCH accept `show_company_on_invoice` and optional `company_*` o
 - `backend/app/models/company_settings.py`
 - `backend/app/services/company_settings.py`
 - `backend/app/api/company_settings.py`
-- `backend/alembic/versions/002_company_settings.py`
+- `backend/alembic/versions/007_company_settings.py`
 - `frontend/src/pages/CompanySettingsPage.tsx`
 - `frontend/src/pages/InvoiceFormPage.tsx`
 - `frontend/src/components/InvoiceDocument.tsx`
