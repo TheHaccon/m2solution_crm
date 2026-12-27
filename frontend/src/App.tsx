@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 
 import { StaffLayout } from './layouts/StaffLayout'
 import { AccountingPage } from './pages/AccountingPage'
+import { CompanySettingsPage } from './pages/CompanySettingsPage'
 import { ClientDetailPage } from './pages/ClientDetailPage'
 import { ClientFormPage } from './pages/ClientFormPage'
 import { ClientsListPage } from './pages/ClientsListPage'
@@ -46,6 +47,7 @@ export default function App() {
         <Route path="/meetings/:id/edit" element={<MeetingFormPage />} />
         <Route path="/files" element={<FilesPage />} />
         <Route path="/teams" element={<TeamsPage />} />
+        <Route path="/settings/company" element={<CompanySettingsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>

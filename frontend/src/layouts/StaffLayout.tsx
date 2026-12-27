@@ -17,6 +17,7 @@ const links = [
   { to: '/accounting', label: 'Accounting' },
   { to: '/meetings', label: 'Meetings' },
   { to: '/files', label: 'Files' },
+  { to: '/settings/company', label: 'Company' },
 ]
 
 function StaffShell() {

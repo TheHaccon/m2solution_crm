@@ -6,6 +6,7 @@ from sqlalchemy import select
 
 from app.api.accounting import router as accounting_router
 from app.api.auth import router as auth_router
+from app.api.company_settings import router as company_settings_router
 from app.api.clients import router as clients_router
 from app.api.dashboard import router as dashboard_router
 from app.api.expenses import router as expenses_router
@@ -18,7 +19,23 @@ from app.api.teams import router as teams_router
 from app.core.config import seed_display_name, settings
 from app.core.database import Base, SessionLocal, engine
 from app.core.security import hash_password
-from app.models import Client, Expense, ExpenseCategory, ExpenseRecurrence, FileNode, Invoice, InvoiceLineItem, InvoiceView, Meeting, Project, Team, TeamMember, TimeEntry, User  # noqa: F401
+from app.models import (  # noqa: F401
+    Client,
+    CompanySettings,
+    Expense,
+    ExpenseCategory,
+    ExpenseRecurrence,
+    FileNode,
+    Invoice,
+    InvoiceLineItem,
+    InvoiceView,
+    Meeting,
+    Project,
+    Team,
+    TeamMember,
+    TimeEntry,
+    User,
+)
 
 DEFAULT_TEAM_NAME = "M2 Solution"
 
@@ -67,6 +84,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(auth_router)
+app.include_router(company_settings_router)
 app.include_router(teams_router)
 app.include_router(clients_router)
 app.include_router(invoices_router)

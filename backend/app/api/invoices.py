@@ -10,6 +10,7 @@ from app.models.client import Client
 from app.models.invoice import Invoice, InvoiceStatus, InvoiceView
 from app.models.user import User
 from app.schemas.invoice import InvoiceCreate, InvoiceListOut, InvoiceOut, InvoiceUpdate, InvoiceViewOut
+from app.services.company_settings import snapshot_company_on_send
 from app.services.invoice_files import delete_invoice_pdf, save_invoice_pdf
 from app.services.invoices import (
     apply_line_items,
@@ -80,6 +81,12 @@ def create_invoice(
         issue_date=body.issue_date,
         due_date=body.due_date,
         notes=body.notes,
+        show_company_on_invoice=body.show_company_on_invoice,
+        company_name=body.company_name,
+        company_address=body.company_address,
+        company_phone=body.company_phone,
+        company_email=body.company_email,
+        company_website=body.company_website,
     )
     invoice.client = client
     apply_line_items(invoice, body.line_items)
@@ -87,7 +94,7 @@ def create_invoice(
     db.flush()
     _store_pdf(db, invoice, user)
     db.commit()
-    return invoice_to_out(_load_invoice(db, invoice.id, user))
+    return invoice_to_out(_load_invoice(db, invoice.id, user), db)
 
 
 @router.get("/{invoice_id}", response_model=InvoiceOut)
@@ -96,7 +103,7 @@ def get_invoice(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> InvoiceOut:
-    return invoice_to_out(_load_invoice(db, invoice_id, user))
+    return invoice_to_out(_load_invoice(db, invoice_id, user), db)
 
 
 @router.patch("/{invoice_id}", response_model=InvoiceOut)
@@ -117,7 +124,7 @@ def update_invoice(
     db.flush()
     _store_pdf(db, invoice, user)
     db.commit()
-    return invoice_to_out(_load_invoice(db, invoice.id, user))
+    return invoice_to_out(_load_invoice(db, invoice.id, user), db)
 
 
 @router.delete("/{invoice_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -143,6 +150,7 @@ def send_invoice(
     if invoice.status == InvoiceStatus.void.value:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Cannot send a voided invoice")
     if invoice.status == InvoiceStatus.draft.value:
+        snapshot_company_on_send(invoice, db)
         invoice.status = InvoiceStatus.sent.value
         invoice.sent_at = datetime.now(timezone.utc)
     if not invoice.public_token:
@@ -150,7 +158,7 @@ def send_invoice(
     db.flush()
     _store_pdf(db, invoice, user)
     db.commit()
-    return invoice_to_out(_load_invoice(db, invoice.id, user))
+    return invoice_to_out(_load_invoice(db, invoice.id, user), db)
 
 
 @router.post("/{invoice_id}/mark-paid", response_model=InvoiceOut)
@@ -167,7 +175,7 @@ def mark_paid(
     db.flush()
     _store_pdf(db, invoice, user)
     db.commit()
-    return invoice_to_out(_load_invoice(db, invoice.id, user))
+    return invoice_to_out(_load_invoice(db, invoice.id, user), db)
 
 
 @router.post("/{invoice_id}/void", response_model=InvoiceOut)
@@ -183,7 +191,7 @@ def void_invoice(
     db.flush()
     _store_pdf(db, invoice, user)
     db.commit()
-    return invoice_to_out(_load_invoice(db, invoice.id, user))
+    return invoice_to_out(_load_invoice(db, invoice.id, user), db)
 
 
 @router.post("/{invoice_id}/rotate-link", response_model=InvoiceOut)
@@ -197,7 +205,7 @@ def rotate_link(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Only sent or paid invoices have a share link")
     invoice.public_token = new_public_token()
     db.commit()
-    return invoice_to_out(_load_invoice(db, invoice.id, user))
+    return invoice_to_out(_load_invoice(db, invoice.id, user), db)
 
 
 @router.get("/{invoice_id}/views", response_model=list[InvoiceViewOut])

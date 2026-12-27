@@ -1,27 +1,33 @@
 version: 2
 repo: TheHaccon/m2solution_crm
-feature_slug: timer-stop-note
-input_doc: docs/input/2026-10-06-timer-stop-note.md
-delivery_mode: single
-phase: merged
+feature_slug: invoice-company-info
+input_doc: docs/input/2026-12-26-invoice-company-info.md
+delivery_mode: batch
+phase: pr_open
 gates:
   gate_1:
-    approved_at: "2026-10-06T14:04:00-04:00"
-    user_quote: "create"
+    approved_at: "2026-12-27T00:52:00-05:00"
+    user_quote: "oui"
   gate_2:
-    approved_at: "2026-10-06T14:10:00-04:00"
-    user_quote: "one pr"
+    approved_at: "2026-12-27T00:58:00-05:00"
+    user_quote: "oui svp"
 issues:
-  - number: 24
-    url: https://github.com/TheHaccon/m2solution_crm/issues/24
-    title: "[time] Prompt for an optional note when stopping the timer"
-branch: feature/timer-stop-note
+  - number: 28
+    url: https://github.com/TheHaccon/m2solution_crm/issues/28
+    title: "[backend] Company settings API and per-invoice company snapshot"
+  - number: 29
+    url: https://github.com/TheHaccon/m2solution_crm/issues/29
+    title: "[docs] Company info on invoices feature"
+  - number: 30
+    url: https://github.com/TheHaccon/m2solution_crm/issues/30
+    title: "[frontend] Company settings page and invoice company block"
+branch: feature/invoice-company-info
 pr:
-  number: 25
-  url: https://github.com/TheHaccon/m2solution_crm/pull/25
-  state: merged
-delivery_report: docs/delivery/24-timer-stop-note.md
+  number: 31
+  url: https://github.com/TheHaccon/m2solution_crm/pull/31
+  state: open
+delivery_report: docs/delivery/feature-invoice-company-info.md
 labels:
   managed: agent-managed
-updated_at: "2026-10-06T14:34:12-04:00"
+updated_at: "2026-12-27T01:10:00-05:00"
 updated_by: orchestrator

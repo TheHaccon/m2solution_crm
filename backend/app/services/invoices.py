@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.models.invoice import Invoice, InvoiceLineItem, InvoiceStatus
 from app.schemas.invoice import LineItemIn
+from app.services.company_settings import company_block_for_sent_invoice, merged_company_block
 
 
 def next_invoice_number(db: Session, issue_date: date) -> str:
@@ -49,8 +50,13 @@ def apply_line_items(invoice: Invoice, items: list[LineItemIn]) -> None:
     invoice.total = subtotal
 
 
-def invoice_to_out(invoice: Invoice):
+def invoice_to_out(invoice: Invoice, db: Session):
     from app.schemas.invoice import InvoiceOut
+
+    if invoice.status in (InvoiceStatus.sent.value, InvoiceStatus.paid.value):
+        company = company_block_for_sent_invoice(invoice, db)
+    else:
+        company = merged_company_block(invoice, db)
 
     return InvoiceOut(
         id=invoice.id,
@@ -58,6 +64,12 @@ def invoice_to_out(invoice: Invoice):
         client_name=invoice.client.name,
         client_email=invoice.client.email,
         client_address=invoice.client.address,
+        show_company_on_invoice=company.show,
+        company_name=company.name,
+        company_address=company.address,
+        company_phone=company.phone,
+        company_email=company.email,
+        company_website=company.website,
         number=invoice.number,
         status=invoice.status,
         issue_date=invoice.issue_date,

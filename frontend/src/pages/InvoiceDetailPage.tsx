@@ -125,7 +125,12 @@ export function InvoiceDetailPage() {
 
       <div className="mt-8">
         <InvoiceDocument
-          companyName="M2 Solution"
+          showCompanyOnInvoice={invoice.show_company_on_invoice}
+          companyName={invoice.company_name}
+          companyAddress={invoice.company_address}
+          companyPhone={invoice.company_phone}
+          companyEmail={invoice.company_email}
+          companyWebsite={invoice.company_website}
           clientName={invoice.client_name}
           clientEmail={invoice.client_email}
           clientAddress={invoice.client_address}

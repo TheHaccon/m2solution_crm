@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     company_email: str = "billing@m2solution.com"
     company_address: str = ""
     company_phone: str = ""
+    company_website: str = ""
     google_client_id: str = ""
     google_client_secret: str = ""
     google_redirect_uri: str = ""

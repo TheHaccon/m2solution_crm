@@ -49,16 +49,22 @@ export function PublicInvoicePage() {
   return (
     <div className="force-light min-h-svh bg-cream px-4 py-10">
       <div className="no-print mx-auto mb-6 flex max-w-3xl items-center justify-between">
-        <p className="font-serif text-lg text-ink">{invoice.company_name}</p>
+        {invoice.show_company_on_invoice ? (
+          <p className="font-serif text-lg text-ink">{invoice.company_name}</p>
+        ) : (
+          <span />
+        )}
         <button type="button" onClick={() => window.print()} className="rounded-lg bg-navy px-3 py-1.5 text-sm text-cream">
           Print
         </button>
       </div>
       <InvoiceDocument
+        showCompanyOnInvoice={invoice.show_company_on_invoice}
         companyName={invoice.company_name}
         companyEmail={invoice.company_email}
         companyAddress={invoice.company_address}
         companyPhone={invoice.company_phone}
+        companyWebsite={invoice.company_website}
         clientName={invoice.client_name}
         clientEmail={invoice.client_email}
         clientAddress={invoice.client_address}

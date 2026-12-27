@@ -74,6 +74,18 @@ Existing `pgdata` on disk is reused — no dump/restore.
 
 Postgres must be reachable at `127.0.0.1:5432` (or LAN/WG address). Copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL` to `crm` or `crm_dev`.
 
+After pulling schema changes, upgrade the DB from `backend/`:
+
+```bash
+.\.venv\Scripts\alembic upgrade head
+```
+
+Optional issuer seed env vars: `COMPANY_NAME`, `COMPANY_EMAIL`, `COMPANY_ADDRESS`, `COMPANY_PHONE`, `COMPANY_WEBSITE` (defaults are copied into **Settings → Company** on first API read).
+
 ## Health
 
-`GET /api/health` on CRM. Replica: `scripts/replica-status.sh`. Prod through tunnel: `https://crm.m2solution.ca/api/health`.
+`GET /api/health` on CRM (Compose healthchecks). Replica: `scripts/replica-status.sh`. Prod through tunnel: `https://crm.m2solution.ca/api/health`.
+
+## Reset staff password
+
+There is no “forgot password” on the login page. Admin reset is in the staff sidebar menu (admin account). CLI: from `backend/`, `python scripts/reset_password.py <email>`. See [features/auth.md](features/auth.md).

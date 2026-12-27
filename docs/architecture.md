@@ -36,11 +36,13 @@ Frontend calls `/api/...`. In Vite (dev Compose or local) this is proxied to the
 - `invoice_line_items` — description, qty, rate, amount
 - `invoice_views` — each counted public open (cookie/viewer id, time, user-agent)
 - `meetings` — title, datetime, attendees, markdown body, linked to a client (team via that client)
+- `company_settings` — singleton issuer defaults for invoices (name, address, phone, email, website)
+- `invoices` also store `show_company_on_invoice` and optional per-invoice issuer fields (snapshotted on send)
 - `file_nodes` — folder/file tree metadata (`space` team or personal); blobs on disk at `FILES_ROOT/<uuid>`, not in Postgres
 - `projects` — team-shared name only (`team_id`, `name`, timestamps). No client. Duplicate names are allowed. This slice has no delete
 - `time_entries` — personal hours (`user_id`, `project_id`, `source` `manual` or `timer`, `work_date`, `duration_seconds`, `segment_started_at`, `ended_at`, optional `note`). A running timer has `segment_started_at` set and `ended_at` null. Partial unique index `uq_time_entries_one_running` allows one running timer per user. Finished totals sum rows with `ended_at` set; the open segment joins `duration_seconds` on pause or stop
 
-Tables are created on API startup (`Base.metadata.create_all`). Alembic migrations `001_initial`, `002_teams`, `003_files`, `004_expenses`, `005_repair_inv_client_cols`, and `006_projects` match this schema. On an existing database, run those migrations — `create_all` creates **new tables** but does not add columns. If a database was stamped ahead to `004_expenses` without the `002_teams` column alters (`clients.team_id`, `invoices.created_by_id`), apply `005_repair_inv_client_cols` via `alembic upgrade head` rather than stamping backward.
+Tables are created on API startup (`Base.metadata.create_all`). Alembic migrations `001_initial` through `007_company` match this schema. On an existing database, run `alembic upgrade head` — `create_all` creates **new tables** but does not add columns. If a database was stamped ahead to `004_expenses` without the `002_teams` column alters (`clients.team_id`, `invoices.created_by_id`), apply `005_repair_inv_client_cols` via `alembic upgrade head` rather than stamping backward.
 
 ## Auth and access
 
@@ -65,7 +67,7 @@ Tables are created on API startup (`Base.metadata.create_all`). Alembic migratio
 | `DEV_PUBLIC_APP_URL` / `DEV_CORS_ORIGINS` | Dev stack only (`http://localhost:5173`) |
 | `PROD_WEB_PUBLISH` | Prod `web` publish address (default `10.50.0.2:8081`; 8080 is Wings) |
 | `SEED_EMAIL` / `SEED_PASSWORD` | Staff users created if missing (per database). `SEED_EMAIL` is comma-separated; default `matcote111@gmail.com,mathieu.laureti@gmail.com`. The old `admin@m2solution.com` value is ignored and the two Gmail accounts are seeded instead |
-| `COMPANY_*` | Name, email, address, phone on the public invoice |
+| `COMPANY_*` | Seed for `company_settings` and fallback for legacy invoices (`COMPANY_WEBSITE` included) |
 | `FILES_ROOT` | Host path for prod file blobs (container `/data/files`). Default `/mnt/data_main/m2solution_crm/files` |
 | `DEV_FILES_ROOT` | Host path for dev file blobs. Default `/mnt/data_main/m2solution_crm/files_dev` |
 | `FILES_MAX_BYTES` | Upload cap (default 25000000) |

@@ -19,7 +19,7 @@ Staff copy a secret URL and send it themselves. The recipient opens the invoice 
 
 | Method | Path | Auth | Notes |
 | ------ | ---- | ---- | ----- |
-| GET | `/api/public/invoices/{token}` | none | Returns invoice + company fields; may `Set-Cookie` |
+| GET | `/api/public/invoices/{token}` | none | Returns invoice + snapshotted company fields (`show_company_on_invoice`, website); may `Set-Cookie` |
 
 ## UI
 
