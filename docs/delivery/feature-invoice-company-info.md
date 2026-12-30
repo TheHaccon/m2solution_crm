@@ -1,6 +1,6 @@
 # Delivery: invoice-company-info
 
-Status: pr_open
+Status: merged
 
 ## Summary
 

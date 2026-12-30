@@ -3,7 +3,7 @@ repo: TheHaccon/m2solution_crm
 feature_slug: invoice-company-info
 input_doc: docs/input/2026-12-26-invoice-company-info.md
 delivery_mode: batch
-phase: pr_open
+phase: merged
 gates:
   gate_1:
     approved_at: "2026-12-27T00:52:00-05:00"
@@ -25,7 +25,7 @@ branch: feature/invoice-company-info
 pr:
   number: 31
   url: https://github.com/TheHaccon/m2solution_crm/pull/31
-  state: open
+  state: merged
 delivery_report: docs/delivery/feature-invoice-company-info.md
 labels:
   managed: agent-managed
