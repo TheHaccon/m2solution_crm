@@ -10,7 +10,7 @@ Developers can reset the **crm_dev** database and dev file blobs to a fixed demo
 
 - Command truncates all application tables except `alembic_version`, clears `FILES_ROOT` for the dev stack (unless `--no-files`), then runs the seed registry in order.
 - Seed staff passwords are **reset** to `SEED_PASSWORD` (unlike API startup, which only creates missing users).
-- Two teams: `M2 Solution` (main demo data) and `Demo Client Co` (team switcher).
+- One team: `M2 Solution` (all demo data). Multi-team seeding is intentionally not used.
 - Stable public sent invoice token: `dev-demo-invoice-public-token` → `{DEV_PUBLIC_APP_URL}/i/dev-demo-invoice-public-token`
 - API startup still runs idempotent `seed_staff()` only; full demo data is **not** loaded on every boot.
 

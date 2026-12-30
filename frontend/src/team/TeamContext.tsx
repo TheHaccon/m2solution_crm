@@ -1,3 +1,4 @@
+// Multi-team list/switcher is unused in practice (single team). Kept for X-Team-Id scoping on shared data.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 
 import { api, clearStoredTeamId, getStoredTeamId, setStoredTeamId } from '../api'

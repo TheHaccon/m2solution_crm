@@ -1,3 +1,4 @@
+# Multi-team membership is legacy schema only. Production use is a single team (M2 Solution); the UI does not create teams.
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
@@ -50,7 +51,7 @@ def list_teams(
 
 
 @router.post("", response_model=TeamDetailOut, status_code=status.HTTP_201_CREATED)
-def create_team(
+def create_team(  # Unused in product UI; kept for API compatibility and tests.
     body: TeamCreate,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),

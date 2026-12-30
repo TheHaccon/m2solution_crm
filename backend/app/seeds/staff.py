@@ -5,7 +5,7 @@ from app.core.config import seed_display_name, settings
 from app.core.security import hash_password
 from app.models.team import Team, TeamMember
 from app.models.user import User
-from app.seeds.context import DevSeedContext, SECOND_TEAM_NAME
+from app.seeds.context import DevSeedContext
 
 DEFAULT_TEAM_NAME = "M2 Solution"
 
@@ -32,17 +32,10 @@ def seed_staff_dev(db: Session, ctx: DevSeedContext) -> None:
         db.add(team)
         db.flush()
     ctx.main_team = team
-
-    second = db.scalar(select(Team).where(Team.name == SECOND_TEAM_NAME))
-    if second is None:
-        second = Team(name=SECOND_TEAM_NAME)
-        db.add(second)
-        db.flush()
-    ctx.second_team = second
+    # Single-team product: do not seed a second team or multi-team memberships in dev.
 
     if ctx.primary_user:
         _ensure_membership(db, team.id, ctx.primary_user.id)
-        _ensure_membership(db, second.id, ctx.primary_user.id)
     if ctx.secondary_user:
         _ensure_membership(db, team.id, ctx.secondary_user.id)
 

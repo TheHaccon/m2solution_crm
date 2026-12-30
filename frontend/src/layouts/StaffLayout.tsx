@@ -178,6 +178,7 @@ function StaffShell() {
         <div className="relative border-t border-white/10 p-3" ref={menuRef}>
           {menuOpen ? (
             <div className="absolute bottom-full left-3 right-3 mb-2 overflow-hidden rounded-xl bg-paper text-ink shadow-lg">
+              {/* Multi-team switcher unused when staff belong to one team; list kept for legacy memberships. */}
               <p className="px-3 pt-3 text-[10px] font-semibold uppercase tracking-wider text-ink/40">Team</p>
               <ul className="mt-1 max-h-48 overflow-y-auto py-1">
                 {teams.length === 0 ? (
@@ -239,7 +240,7 @@ function StaffShell() {
                   to="/teams"
                   className="block rounded-lg px-2 py-1.5 text-sm text-ink/70 hover:bg-ink/10 hover:text-ink"
                 >
-                  Manage teams
+                  Team members
                 </Link>
                 <button
                   type="button"

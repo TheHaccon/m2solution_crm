@@ -11,6 +11,7 @@ from app.models.team import Team
 from app.models.user import User
 
 DEV_PUBLIC_INVOICE_TOKEN = "dev-demo-invoice-public-token"
+# Unused: multi-team switching is not a product feature; kept so old reseeds can be recognized if present.
 SECOND_TEAM_NAME = "Demo Client Co"
 
 
@@ -20,7 +21,7 @@ class DevSeedContext:
     primary_user: User | None = None
     secondary_user: User | None = None
     main_team: Team | None = None
-    second_team: Team | None = None
+    second_team: Team | None = None  # Unused; dev seed no longer creates a second team.
     clients: list[Client] = field(default_factory=list)
     invoices: dict[str, Invoice] = field(default_factory=dict)
     projects: list[Project] = field(default_factory=list)

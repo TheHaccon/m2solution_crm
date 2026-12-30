@@ -1,3 +1,4 @@
+# Legacy multi-team schema; product use is a single shared team per deployment.
 from datetime import datetime
 
 from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint
